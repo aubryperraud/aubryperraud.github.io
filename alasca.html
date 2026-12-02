@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>ALASCA – Le Traîneau disparu</title><style>
+:root{--red:#b3262e;--grn:#1f6b45;--gold:#c9961a;--bd:#d9c9b4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:Verdana,Geneva,sans-serif;background:#fdf6ee;color:#2b2020;line-height:1.5;padding:0 12px 40px}
+.wrap{max-width:760px;margin:0 auto}
+h1{color:var(--red);font-size:1.4rem;margin:.2em 0}h2{color:var(--grn);font-size:1.1rem;margin:1.4em 0 .5em}
+button{font-family:inherit;font-size:.92rem;border:0;border-radius:10px;padding:10px 14px;background:var(--grn);color:#fff;cursor:pointer}
+button.alt{background:var(--red)}button.gh{background:#fff;color:#2b2020;border:1px solid var(--bd)}button:disabled{opacity:.45}
+.card{background:#fff;border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
+.mat{color:#6b5a5a;font-size:.86rem}
+
+.top{text-align:center;padding:16px 0 4px}.sl{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}
+.sl div{width:42px;text-align:center;font-size:.7rem;color:#6b5a5a}.sl b{display:block;height:46px;line-height:46px;border:2px solid var(--gold);border-radius:8px;background:#fffdf5;font-size:1.5rem;color:var(--red)}
+.num{display:inline-block;background:var(--red);color:#fff;border-radius:50%;width:30px;height:30px;line-height:30px;text-align:center;margin-right:6px}
+.st{float:right;font-size:.8rem;border-radius:8px;padding:2px 8px;background:#eee}.ok{background:#d9f2e3;color:var(--grn)}.lock{background:#f3e0e0;color:var(--red)}
+.row{display:flex;gap:6px;margin-top:8px}.row input{flex:1;font-family:inherit;font-size:1rem;padding:10px;border:2px solid var(--bd);border-radius:10px;text-transform:uppercase;letter-spacing:2px;min-width:0}
+.msg{margin-top:6px;font-size:.9rem}.good{color:var(--grn);font-weight:bold}.bad{color:var(--red)}
+.big{font-size:2rem;font-weight:bold;color:var(--red);display:inline-block;border:2px solid var(--gold);border-radius:8px;padding:0 12px;background:#fffdf5}
+table{border-collapse:collapse;width:100%;font-size:.84rem}td,th{border-bottom:1px solid var(--bd);padding:4px 6px;text-align:left}
+.cbs{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0}.cb{width:62px;height:62px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c9b99f;padding:0}.cb:disabled{opacity:.2}.slots{display:flex;gap:6px;margin:6px 0}.sl2{width:40px;height:40px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 2px #c9b99f;color:#fff;text-align:center;line-height:36px;font-weight:bold;text-shadow:0 0 3px #000}.sl2.e{background:#fff;border:2px dashed #c9b99f;color:#bbb;box-shadow:none;text-shadow:none}
+</style></head><body><div class="wrap">
+<div class="top"><div style="font-size:2rem">🎄🔐🎁</div><h1>ALASCA</h1><div class="mat">Le Traîneau disparu · escape game de Noël</div></div>
+<div class="card">Le traîneau du Père Noël a disparu et le coffre à cadeaux est verrouillé. Chaque énigme résolue vous donne <b>une lettre à retenir</b>. Résolvez les énigmes <b>dans l’ordre de votre choix</b> : certaines dépendent d’autres et se débloquent quand vous avez validé celles dont elles dépendent. À la fin, <b>remettez vos 10 lettres dans le bon ordre</b> (elles sont mélangées !) pour former le mot de passe du coffre.</div>
+<h2>Vos lettres</h2><div class="sl" id="sl"></div>
+<h2>Les énigmes</h2><div id="list"></div>
+<h2>📒 Votre journal</h2><div class="card"><div id="journal" class="mat">Aucune énigme validée pour l’instant.</div><div style="margin-top:8px"><button class="gh" onclick="copier()">📋 Copier le journal</button></div></div>
+<h2>🔓 Le coffre</h2><div class="card"><div>Entrez le mot de passe formé par vos 10 lettres, remises dans le bon ordre.</div><div class="row"><input id="cof" maxlength="14" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase()" placeholder="MOT DE PASSE"><button onclick="coffre()">Ouvrir</button></div><div id="cm" class="msg"></div></div>
+<p style="text-align:center"><button class="gh" onclick="reinit()">↺ Réinitialiser (maître du jeu)</button></p>
+</div><script>
+const T=1,NAME="ALASCA",P=[{"n": 1, "t": "L’anagramme polaire", "s": "13 équations à résoudre, puis un mot à reconstituer.", "deps": [], "note": "", "h": 2396311186092365, "l": 1}, {"n": 2, "t": "Les 7 mots à deviner", "s": "7 mots à deviner : chaque bonne réponse vous donne une place dans le mot final.", "deps": [], "note": "", "h": 2582077542114396, "l": 27, "defs": [{"q": "Territoire à cheval sur quatre pays du Grand Nord, patrie des Samis, où le soleil disparaît des semaines entières en hiver", "h": [4414579494857728], "p": 72}, {"q": "Disque de pâte feuilletée dorée, partagé en janvier, dont une part cache une petite figurine de porcelaine", "h": [8391641017462823], "p": 73}, {"q": "Temps de préparation qui commence quatre dimanches avant le 25 décembre", "h": [468865329766268], "p": 75}, {"q": "Temps de la nuit passé éveillé en bonne compagnie, autrefois à écosser, à tricoter et à conter", "h": [520300702530041], "p": 76}, {"q": "Petit rectangle de biscuit croquant aux épices, gravé de motifs en relief, qu’on offre pour la Saint-Nicolas", "h": [3419029236426411, 8648994523682407], "p": 74}, {"q": "Ronde et lacée, elle étale le poids du marcheur pour qu’il ne s’enfonce pas dans la poudreuse", "h": [8170542529774844, 1805990965192555], "p": 78}, {"q": "Astre qui, selon le récit, guida les Rois mages jusqu’à la crèche ; en papier doré, elle couronne les sapins", "h": [5716963037780151], "p": 79}]}, {"n": 3, "t": "Les symboles et la grille", "s": "Des équations à symboles, puis une grille de Polybe.", "deps": [2], "note": "Le mot de l’énigme 2 sert à construire la grille.", "h": 8281109001370056, "l": 30}, {"n": 4, "t": "Le miroir inversé", "s": "Des phrases à lire dans un miroir… et à l’envers !", "deps": [], "note": "", "h": 2387448535040287, "l": 4}, {"n": 5, "t": "Les 6 boules colorées", "s": "Un casse-tête d’ordre, puis un alphabet radio.", "deps": [], "note": "L’ordre des boules se choisit en touchant les couleurs sur cette page : elle vous donne ensuite les mots de l’alphabet radio.", "h": 4592883456985955, "l": 3, "ord": {"h": 3129849769437759, "k": ["#b8c0c8", "#c0392b", "#2e8b57", "#d4a017", "#2a62c9", "#7b3fa0"], "k3": ["ARG", "ROU", "VER", "DOR", "BLE", "VIO"], "c": ["argentée", "rouge", "verte", "dorée", "bleue", "violette"], "d": [5, 3, 1, 4, 0, 2], "w": [[10, 2, 1, 11], [1, 4, 0, 12], [12, 1, 11, 12], [14, 5, 12, 31, 1, 4, 8], [2, 30, 14, 12, 31], [3, 2, 27, 8, 0, 15, 8, 31]]}}, {"n": 6, "t": "Le poème secret", "s": "Des lettres en gras cachées dans un poème.", "deps": [], "note": "", "h": 1984460011745396, "l": 8}, {"n": 7, "t": "Le coffret verrouillé", "s": "Un sudoku en cube de 3 couches pour trouver un code à 3 chiffres.", "deps": [], "note": "Quand vous avez le code à 3 chiffres, venez le communiquer aux Game Masters : ils feront découvrir l’intérieur du coffre de votre équipe. Entrez ici l’objet que vous y découvrez.", "h": 143884226403132, "l": 2}, {"n": 8, "t": "Les mots mêlés", "s": "Tout ce que vous avez déjà trouvé se cache ici.", "deps": [1, 2, 3, 4, 5, 6, 7], "note": "Les réponses des énigmes 1 à 7 sont indispensables (elles sont dans votre journal).", "h": 7901577014264460, "l": 8}, {"n": 9, "t": "La chasse au trésor", "s": "Des devinettes et des cachettes dans la salle.", "deps": [8], "note": "Demandez l’enveloppe 9 au maître du jeu une fois l’énigme 8 validée.", "h": 1424099130864481, "l": 1}, {"n": 10, "t": "Quel vent a tout emporté ?", "s": "Un coupable parmi sept suspects.", "deps": [2, 4, 9], "note": "Les deux personnages mystères viennent des énigmes 2 et 4. Entrez le nom du coupable.", "h": 2553415206185359, "l": 31}],COF=2560846696368251,KEY='escape_noel_v3_eq'+T;
+let S={start:0,solved:{},tries:{},end:0,sub:{}};
+try{const r=localStorage.getItem(KEY);if(r)S=JSON.parse(r)}catch(e){}
+S.sub=S.sub||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+if(S.build!==1796127215){S={start:0,solved:{},tries:{},end:0,sub:{},build:1796127215};save()}
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z]/g,'');
+function cyrb53(str,seed){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507);h1^=Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507);h2^=Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+const hm=ms=>{const s=Math.floor(ms/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const hh=ts=>new Date(ts).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+function ok(p){return p.deps.every(d=>S.solved[d])}
+function valider(n){const p=P[n-1];if(!ok(p)||S.solved[n])return;if(!S.start)S.start=Date.now();
+ const v=norm(document.getElementById('in'+n).value);
+ if([].concat(p.h).indexOf(cyrb53(v,11))>=0){S.solved[n]={a:v,l:String.fromCharCode(p.l^77),t:Date.now()};save();render();}
+ else{S.tries[n]=(S.tries[n]||0)+1;save();render();const m=document.getElementById('m'+n);m.className='msg bad';m.textContent='❌ Ce n’est pas la bonne réponse. (essai n°'+S.tries[n]+')'}}
+function validerSub(n,i){const d=P[n-1].defs[i];const v=norm(document.getElementById('sd'+n+'_'+i).value);
+ if([].concat(d.h).indexOf(cyrb53(v,11))>=0){if(!S.start)S.start=Date.now();S.sub[n+'_'+i]={a:v,p:d.p^77,t:Date.now()};save();render()}
+ else{const m=document.getElementById('sm'+n+'_'+i);m.className='msg bad';m.textContent='❌ Ce n’est pas ce mot.'}}
+function defBlock(p){const all=p.defs.every((d,i)=>S.sub[p.n+'_'+i]);
+ return '<div style="margin-top:8px"><b>Les 7 mots à deviner</b> : chaque bonne réponse vous donne la <b>place de son initiale</b> dans le mot à trouver.</div>'+p.defs.map((d,i)=>{const s=S.sub[p.n+'_'+i];
+  return `<div style="margin-top:6px;font-size:.88rem">${i+1}. ${d.q}`+(s?` → <b>${s.a}</b> · place <span class="big" style="font-size:1rem;padding:0 8px">${s.p}</span>`:`<div class="row"><input id="sd${p.n}_${i}" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')validerSub(${p.n},${i})" placeholder="LE MOT"><button onclick="validerSub(${p.n},${i})">OK</button></div><div id="sm${p.n}_${i}" class="msg"></div>`)+'</div>'}).join('')
+  +(all?'<div class="msg good">✅ Tous les mots sont trouvés : placez l’initiale de chaque mot à sa place (de 1 à 7) pour former le mot à entrer ci-dessous.</div>':'')}
+const lab=k=>{const a=k.split('_');return a[0]+(a[1]==='o'?' (ordre)':' (mot '+(+a[1]+1)+')')};
+let PICK=[];
+function pickC(i){if(PICK.length<6&&PICK.indexOf(i)<0){PICK.push(i);render()}}
+function undoC(){PICK.pop();render()}
+function clearC(){PICK=[];render()}
+function validerOrd(n){const p=P[n-1],m=document.getElementById('som'+n);
+ if(PICK.length!==6){m.className='msg bad';m.textContent='Choisissez les 6 couleurs, de gauche à droite.';return}
+ if(cyrb53(PICK.map(i=>p.ord.k3[i]).join(''),11)===p.ord.h){if(!S.start)S.start=Date.now();S.sub[n+'_o']={a:PICK.map(i=>p.ord.c[i]).join(' '),t:Date.now()};PICK=[];save();render()}
+ else{m.className='msg bad';m.textContent='❌ Ce n’est pas le bon ordre. Effacez et réessayez.'}}
+function ordBlock(p){const s=S.sub[p.n+'_o'];
+ if(s)return '<div class="msg good" style="margin-top:8px">✅ Ordre validé. Mots de l’alphabet radio, de gauche à droite :</div><div style="font-size:.9rem;margin-top:4px">'+p.ord.c.map((c,i)=>(i+1)+'. '+c+' → <b>'+String.fromCharCode(...p.ord.w[i].map(x=>x^77))+'</b>').join('<br>')+'</div>';
+ return '<div style="margin-top:8px"><b>Ordre des boules</b> : touchez les couleurs, de gauche à droite.</div><div class="cbs">'+p.ord.d.map(i=>{const c=p.ord.c[i];return `<div style="text-align:center"><button class="cb" ${PICK.indexOf(i)>=0?'disabled':''} style="background:${p.ord.k[i]}" onclick="pickC(${i})"></button><div class="mat">${c}</div></div>`}).join('')+'</div><div class="mat">Votre ordre :</div><div class="slots">'+[0,1,2,3,4,5].map(j=>PICK[j]!==undefined?`<div class="sl2" style="background:${p.ord.k[PICK[j]]}">${j+1}</div>`:`<div class="sl2 e">${j+1}</div>`).join('')+'</div><div class="row"><button class="gh" onclick="undoC()">↶ Annuler</button><button class="gh" onclick="clearC()">✖ Effacer</button><button onclick="validerOrd('+p.n+')">Valider l’ordre</button></div><div id="som'+p.n+'" class="msg"></div>'}
+function render(){
+ document.getElementById('sl').innerHTML=P.map(p=>`<div>${p.n}<b>${S.solved[p.n]?S.solved[p.n].l:'?'}</b></div>`).join('');
+ document.getElementById('list').innerHTML=P.map(p=>{const s=S.solved[p.n],d=ok(p);
+  const dep=p.deps.length?'🔗 Nécessite : '+p.deps.map(x=>'énigme '+x+(S.solved[x]?' ✅':'')).join(', '):'🔗 Aucune dépendance : vous pouvez commencer par celle-ci.';
+  const st=s?'<span class="st ok">✅ validée</span>':d?'<span class="st">🔓 disponible</span>':'<span class="st lock">🔒 verrouillée</span>';
+  let body=`<div class="mat">${p.s}</div><div class="mat">📄 Fiche n°${p.n} · ${dep}</div>`+(p.note?`<div class="mat">ℹ️ ${p.note}</div>`:'');
+  if(p.defs&&d)body+=defBlock(p);
+  if(p.ord&&d)body+=ordBlock(p);
+  if(s)body+=`<div class="msg good">✅ Validé : ${s.a} — lettre à retenir : <span class="big" style="font-size:1.3rem">${s.l}</span></div>`;
+  else if(d)body+=`<div class="row"><input id="in${p.n}" autocapitalize="characters" autocomplete="off" oninput="this.value=this.value.toUpperCase()" onkeydown="if(event.key==='Enter')valider(${p.n})" placeholder="VOTRE RÉPONSE"><button onclick="valider(${p.n})">Valider</button></div><div id="m${p.n}" class="msg"></div>`;
+  else body+='<div class="msg bad">Validez d’abord les énigmes dont celle-ci dépend.</div>';
+  return `<div class="card"><b><span class="num">${p.n}</span>${p.t}</b>${st}${body}</div>`}).join('');
+ const rows=[];Object.keys(S.solved).forEach(k=>rows.push({t:S.solved[k].t,n:k,a:S.solved[k].a,l:S.solved[k].l}));
+ Object.keys(S.sub).forEach(k=>rows.push({t:S.sub[k].t,n:lab(k),a:S.sub[k].a,l:k.endsWith('_o')?'mots débloqués':'place '+S.sub[k].p}));
+ rows.sort((a,b)=>a.t-b.t);
+ document.getElementById('journal').innerHTML=rows.length?'<table><tr><th>Heure</th><th>Énigme</th><th>Réponse</th><th>Lettre / place</th></tr>'+rows.map(r=>`<tr><td>${hh(r.t)}</td><td>${r.n}</td><td>${r.a}</td><td><b>${r.l}</b></td></tr>`).join('')+'</table>':'Aucune énigme validée pour l’instant.';
+ if(S.end){document.getElementById('cm').className='msg good';document.getElementById('cm').textContent='🎉 Coffre ouvert ! Montrez cet écran au maître du jeu : c’est lui qui chronomètre.'}}
+function coffre(){const v=norm(document.getElementById('cof').value),m=document.getElementById('cm');
+ if(cyrb53(v,11)===COF){if(!S.end){S.end=Date.now();save()}render()}else{m.className='msg bad';m.textContent='❌ Ce n’est pas le bon mot de passe.'}}
+function copier(){const rows=[];Object.keys(S.solved).forEach(k=>rows.push([S.solved[k].t,k+' : '+S.solved[k].a+' → '+S.solved[k].l]));Object.keys(S.sub).forEach(k=>rows.push([S.sub[k].t,lab(k)+' : '+S.sub[k].a+(k.endsWith('_o')?'':' → place '+S.sub[k].p)]));
+ rows.sort((a,b)=>a[0]-b[0]);const t=NAME+'\n'+rows.map(r=>r[1]).join('\n')+(S.end?'\nCoffre ouvert':'');
+ if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Journal copié !'),()=>prompt('Copiez :',t));else prompt('Copiez :',t)}
+function reinit(){if(confirm('Effacer toute la progression de l’équipe '+NAME+' ?')){S={start:0,solved:{},tries:{},end:0,sub:{},build:1796127215};save();render()}}
+render();
+</script></body></html>
